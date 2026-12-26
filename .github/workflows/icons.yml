@@ -1,0 +1,102 @@
+name: 更新图标库
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: icons-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch && github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 读取默认分支
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+
+      - name: 生成订阅清单与预览页
+        shell: python
+        run: |
+          import html, json, os, subprocess
+          from collections import Counter
+          from pathlib import Path
+          from urllib.parse import quote
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          branch = quote(os.environ["GITHUB_REF_NAME"])
+          title = repo.split("/")[-1]  # 可将等号右边改为 "我的图标库"
+          base = f"https://raw.githubusercontent.com/{repo}/{branch}/"
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          paths = []
+          skipped = 0
+          for filename in sorted(files, key=str.casefold):
+              p = Path(filename)
+              if p.suffix.lower() != ".png" or any(s.startswith(".") for s in p.parts):
+                  continue
+              if p.is_symlink() or not p.is_file():
+                  continue
+              with p.open("rb") as f:
+                  if f.read(8) != b"\x89PNG\r\n\x1a\n":
+                      skipped += 1
+                      continue
+              paths.append(p)
+
+          counts = Counter(p.stem.casefold() for p in paths)
+          icons, rows = [], []
+          for p in paths:
+              name = p.stem if counts[p.stem.casefold()] == 1 else str(p.with_suffix(""))
+              url = base + quote(p.as_posix())
+              icons.append({"name": name, "url": url})
+              label = html.escape(" ".join(name.splitlines())).replace("|", "&#124;")
+              rows.append(f'<tr><td><img src="./{quote(p.as_posix())}" width="40" alt=""></td>'
+                          f'<td>{label}</td><td><a href="{url}">原图</a></td></tr>')
+
+          catalog = {"name": title, "icons": icons}
+          gallery = [
+              f"# {html.escape(title)} · 图标库", "",
+              f"共 **{len(icons)}** 枚图标 · [查看 JSON]({base}icons.json)", "",
+              "## 整套图标", "",
+              "将下方地址复制到 Surge 的外部图标库。", "",
+              "```text", base + "icons.json", "```", "",
+              "## 单张图标", ""
+          ]
+          if rows:
+              gallery.extend([
+                  "在 Mac 上右键点「原图」，在 iPhone 上长按「原图」，即可复制图片链接。", "",
+                  "<table><tr><th>预览</th><th>名称</th><th>图片链接</th></tr>",
+                  *rows, "</table>", ""
+              ])
+          else:
+              gallery.extend(["向默认分支上传 PNG 图片，下一次运行后会在这里显示预览。", ""])
+          if skipped:
+              gallery.append(f"有 {skipped} 个文件的扩展名为 PNG，但文件头与 PNG 格式不符，已跳过。")
+          gallery.extend(["", "此页和订阅清单由 GitHub Actions 自动生成。更改图标时请修改源图片。", ""])
+
+          for output in ("icons.json", "Gallery.md"):
+              if Path(output).is_symlink():
+                  raise ValueError(f"拒绝写入符号链接 {output}")
+          Path("icons.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          Path("Gallery.md").write_text("\n".join(gallery), encoding="utf-8")
+          print(f"收录 {len(icons)} 枚图标，跳过 {skipped} 个文件。")
+
+      - name: 有变化时提交清单与预览页
+        shell: bash
+        run: |
+          git add -- icons.json Gallery.md
+          if git diff --cached --quiet; then
+            echo "清单与预览页已是最新版本。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新图标清单与预览页"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
