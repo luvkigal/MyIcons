@@ -23,7 +23,7 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
-      - name: 生成订阅清单与预览页
+      - name: 生成订阅、详细清单与首页预览
         shell: python
         run: |
           import html, json, os, subprocess
@@ -81,22 +81,85 @@ jobs:
               gallery.append(f"有 {skipped} 个文件的扩展名为 PNG，但文件头与 PNG 格式不符，已跳过。")
           gallery.extend(["", "此页和订阅清单由 GitHub Actions 自动生成。更改图标时请修改源图片。", ""])
 
-          for output in ("icons.json", "Gallery.md"):
+          for output in ("icons.json", "Gallery.md", "README.md"):
               if Path(output).is_symlink():
                   raise ValueError(f"拒绝写入符号链接 {output}")
+
+          # 首页按图标所在的目录分组。根目录不需要预先建立分类。
+          groups = {}
+          for p, icon in zip(paths, icons):
+              folder = p.parent.as_posix()
+              img = quote(p.as_posix())
+              label = html.escape(" ".join(p.stem.splitlines()))
+              thumb = (f'<a href="{icon["url"]}"><img src="./{img}" '
+                       f'width="44" height="44" alt="{label}" title="{label}"></a>')
+              groups.setdefault(folder, []).append((thumb, label))
+
+          # 首次运行加在现有介绍后面。以后只替换两个注释之间的内容。
+          home = Path("README.md")
+          start, end = "<!-- MYICONS:START -->", "<!-- MYICONS:END -->"
+          old = home.read_bytes().decode("utf-8") if home.exists() else f"# {title}\n"
+          nl = "\r\n" if "\r\n" in old else "\n"
+          if start not in old and end not in old:
+              prefix, suffix = old + (nl if old.endswith("\n") else nl * 2), nl
+          elif old.count(start) == old.count(end) == 1 and old.index(start) < old.index(end):
+              prefix, suffix = old.split(start, 1)[0], old.split(end, 1)[1]
+          else:
+              raise ValueError("README.md 的 MYICONS 标记不完整或重复。请先修复标记，原文已保留。")
+
+          intro = [
+              start, "", "## 图标预览", "",
+              f"**{len(icons)}** 枚图标 · **{len(groups)}** 个分类 · [查看详细清单](./Gallery.md)", "",
+          ]
+          footer = [
+              "### Surge 订阅地址", "", "```text", base + "icons.json", "```", "", end,
+          ]
+
+          def render(body):
+              return (prefix + nl.join(intro + body + footer) + suffix).encode("utf-8")
+
+          body = []
+          if groups:
+              body += ["点图标可打开原图。在 iPhone 上长按或在 Mac 上右键点图标可复制链接。", "",
+                       "<table>", "<tr><th>分类</th><th>图标</th></tr>"]
+              for folder, items in sorted(groups.items(), key=lambda kv: kv[0].casefold()):
+                  name = html.escape(" ".join(folder.splitlines())) if folder != "." else "未分类"
+                  thumbs = " ".join(thumb for thumb, _ in items)
+                  names = " · ".join(label for _, label in items)
+                  body += [f'<tr><td><strong>{name}</strong><br><sub>{len(items)} 枚</sub></td>',
+                           f'<td>{thumbs}<br><sub>{names}</sub></td></tr>']
+              body += ["</table>", ""]
+          else:
+              body += ["将 PNG 上传到分类文件夹，图标就会出现在这里。", ""]
+          if skipped:
+              body += [f"有 {skipped} 个文件的 PNG 文件头无效，已跳过。", ""]
+          updated = render(body)
+          if len(updated) > 500 * 1024:
+              # 超大图标库优先保留所有订阅，首页采用精简预览，避免表格截断。
+              compact = [f"首页显示部分图标。[查看完整订阅清单]({base}icons.json)", ""]
+              for folder, items in sorted(groups.items(), key=lambda kv: kv[0].casefold()):
+                  name = html.escape(" ".join(folder.splitlines())) if folder != "." else "未分类"
+                  sample = " ".join(thumb for thumb, _ in items[:6])
+                  row = [f"<p><strong>{name}</strong> · {len(items)} 枚<br>{sample}</p>", ""]
+                  if len(render(compact + row)) > 500 * 1024:
+                      break
+                  compact.extend(row)
+              updated = render(compact)
+
           Path("icons.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           Path("Gallery.md").write_text("\n".join(gallery), encoding="utf-8")
-          print(f"收录 {len(icons)} 枚图标，跳过 {skipped} 个文件。")
+          home.write_bytes(updated)
+          print(f"共 {len(icons)} 枚图标，{len(groups)} 个分类。跳过 {skipped} 个文件。")
 
-      - name: 有变化时提交清单与预览页
+      - name: 有变化时提交清单、预览页和首页
         shell: bash
         run: |
-          git add -- icons.json Gallery.md
+          git add -- icons.json Gallery.md README.md
           if git diff --cached --quiet; then
             echo "清单与预览页已是最新版本。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "更新图标清单与预览页"
+          git commit -m "更新首页图标预览与订阅清单"
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
