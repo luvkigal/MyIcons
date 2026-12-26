@@ -1,4 +1,173 @@
 {
   "name": "MyIcons",
-  "icons": []
+  "icons": [
+    {
+      "name": "ChatGPT",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/AI/ChatGPT.png"
+    },
+    {
+      "name": "Claude",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/AI/Claude.png"
+    },
+    {
+      "name": "DeepSeek",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/AI/DeepSeek.png"
+    },
+    {
+      "name": "Gemini",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/AI/Gemini.png"
+    },
+    {
+      "name": "Grok",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/AI/Grok.png"
+    },
+    {
+      "name": "Apple Music",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Apple/Apple%20Music.png"
+    },
+    {
+      "name": "Compressor",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Apple/Compressor.png"
+    },
+    {
+      "name": "Final Cut Pro",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Apple/Final%20Cut%20Pro.png"
+    },
+    {
+      "name": "Logic Pro",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Apple/Logic%20Pro.png"
+    },
+    {
+      "name": "MainStage",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Apple/MainStage.png"
+    },
+    {
+      "name": "Motion",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Apple/Motion.png"
+    },
+    {
+      "name": "BaiDu NetDisk",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Cloud%20Drives/BaiDu%20NetDisk.png"
+    },
+    {
+      "name": "PikPak",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Cloud%20Drives/PikPak.png"
+    },
+    {
+      "name": "Egern",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Developer%20Tools/Egern.png"
+    },
+    {
+      "name": "Github",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Developer%20Tools/Github.png"
+    },
+    {
+      "name": "Loon",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Developer%20Tools/Loon.png"
+    },
+    {
+      "name": "Quantumult X",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Developer%20Tools/Quantumult%20X.png"
+    },
+    {
+      "name": "Shadowrocket",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Developer%20Tools/Shadowrocket.png"
+    },
+    {
+      "name": "Stash",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Developer%20Tools/Stash.png"
+    },
+    {
+      "name": "Surge",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Developer%20Tools/Surge.png"
+    },
+    {
+      "name": "AliPay",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Finance/AliPay.png"
+    },
+    {
+      "name": "Apple Wallet",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Finance/Apple%20Wallet.png"
+    },
+    {
+      "name": "PayPal(Business)",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Finance/PayPal%28Business%29.png"
+    },
+    {
+      "name": "PayPal",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Finance/PayPal.png"
+    },
+    {
+      "name": "Steam",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Game/Steam.png"
+    },
+    {
+      "name": "Infuse",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Media/Infuse.png"
+    },
+    {
+      "name": "Twitch",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Media/Twitch.png"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Music/Spotify.png"
+    },
+    {
+      "name": "Discord",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/Discord.png"
+    },
+    {
+      "name": "FaceBook",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/FaceBook.png"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/Instagram.png"
+    },
+    {
+      "name": "Messenger",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/Messenger.png"
+    },
+    {
+      "name": "QQ",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/QQ.png"
+    },
+    {
+      "name": "Telegram",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/Telegram.png"
+    },
+    {
+      "name": "Threads",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/Threads.png"
+    },
+    {
+      "name": "WeChat",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/WeChat.png"
+    },
+    {
+      "name": "WhatsAPP",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/WhatsAPP.png"
+    },
+    {
+      "name": "X",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Social/X.png"
+    },
+    {
+      "name": "Netflix",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Streaming/Netflix.png"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Streaming/TikTok.png"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Streaming/YouTube.png"
+    },
+    {
+      "name": "AListServer",
+      "url": "https://raw.githubusercontent.com/luvkigal/MyIcons/main/Tools/AListServer.png"
+    }
+  ]
 }
