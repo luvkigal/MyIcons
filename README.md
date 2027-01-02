@@ -35,6 +35,8 @@
 <td><a href="https://raw.githubusercontent.com/luvkigal/MyIcons/main/Tools/AListServer.png"><img src="./Tools/AListServer.png" width="44" height="44" alt="AListServer" title="AListServer"></a><br><sub>AListServer</sub></td></tr>
 </table>
 
+有 2 个文件的 PNG 文件头无效，已跳过。
+
 ### Surge 订阅地址
 
 ```text
