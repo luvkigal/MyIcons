@@ -59,6 +59,5 @@ https://raw.githubusercontent.com/luvkigal/MyIcons/main/icons.json
 <tr><td><img src="./Tools/AListServer.png" width="40" alt=""></td><td>AListServer</td><td><a href="https://raw.githubusercontent.com/luvkigal/MyIcons/main/Tools/AListServer.png">原图</a></td></tr>
 </table>
 
-有 1 个文件的扩展名为 PNG，但文件头与 PNG 格式不符，已跳过。
 
 此页和订阅清单由 GitHub Actions 自动生成。更改图标时请修改源图片。
